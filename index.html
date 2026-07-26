@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Beni Affeder misin? </title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#fff,#ffd3e5);
+}
+
+
+.kalp{
+position:absolute;
+font-size:25px;
+animation:uc 6s infinite linear;
+opacity:.7;
+}
+
+
+@keyframes uc{
+
+0%{
+transform:translateY(100vh);
+}
+
+100%{
+transform:translateY(-20vh);
+}
+
+}
+
+
+
+/* ZARF */
+
+.zarf{
+
+width:280px;
+height:190px;
+background:#ff9fc5;
+border-radius:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:70px;
+cursor:pointer;
+box-shadow:0 10px 25px #ff9fc5;
+animation:gel 1s;
+
+}
+
+
+@keyframes gel{
+
+from{
+transform:scale(.5);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+
+
+
+.mektup{
+
+display:none;
+width:90%;
+max-width:400px;
+background:white;
+padding:25px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 0 30px #ffabc9;
+animation:acil 1s;
+
+}
+
+
+
+@keyframes acil{
+
+from{
+transform:scale(.5);
+}
+
+to{
+transform:scale(1);
+}
+
+}
+
+
+.emoji{
+font-size:50px;
+}
+
+
+h1{
+color:#ff4f91;
+}
+
+
+.yazi{
+
+font-size:17px;
+color:#555;
+line-height:1.5;
+min-height:120px;
+
+}
+
+
+
+.butons{
+
+display:none;
+position:relative;
+height:170px;
+margin-top:20px;
+
+}
+
+
+
+button{
+
+border:0;
+border-radius:30px;
+padding:15px 22px;
+font-size:16px;
+}
+
+
+#affet{
+
+background:#ff70aa;
+color:white;
+transition:.3s;
+
+}
+
+
+#hayir{
+
+background:#eee;
+position:absolute;
+
+left:50%;
+top:90px;
+
+transform:translateX(-50%);
+transition:.2s;
+
+}
+
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="kalp" style="left:10%"></div>
+<div class="kalp" style="left:30%;animation-delay:2s"></div>
+<div class="kalp" style="left:60%;animation-delay:1s"></div>
+<div class="kalp" style="left:85%;animation-delay:3s"></div>
+
+
+
+<!-- ZARF -->
+
+<div class="zarf" id="zarf">
+
+</div>
+
+
+
+<!-- MEKTUP -->
+
+
+<div class="mektup" id="mektup">
+
+
+<div class="emoji">
+
+</div>
+
+
+<h1>Beni affeder misin? </h1>
+
+
+<div class="yazi" id="yazi"></div>
+
+
+
+<div class="butons" id="butons">
+
+
+<button id="affet">
+Affedeceim 
+</button>
+
+
+<button id="hayir">
+Affetmeyeceim
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+<script>
+
+
+let zarf=document.getElementById("zarf");
+let mektup=document.getElementById("mektup");
+let yazi=document.getElementById("yazi");
+let butons=document.getElementById("butons");
+
+
+let mesaj=
+"Eer seni krdysam gerçekten üzgünüm... \n\n"+
+"Sen benim için deerlisin ve aramzn düzelmesini çok istiyorum. \n\n"+
+"Umarm beni affedersin... ";
+
+
+let index=0;
+
+
+
+// ZARF AÇILMA
+
+zarf.onclick=function(){
+
+zarf.style.display="none";
+
+mektup.style.display="block";
+
+
+yazdir();
+
+}
+
+
+
+
+// YAZI YAZMA EFEKT
+
+
+function yazdir(){
+
+if(index < mesaj.length){
+
+yazi.innerHTML += mesaj[index]
+.replace("\n","<br>");
+
+index++;
+
+setTimeout(yazdir,50);
+
+}
+
+else{
+
+setTimeout(()=>{
+
+butons.style.display="block";
+
+},500);
+
+}
+
+}
+
+
+
+
+let hayir=document.getElementById("hayir");
+let affet=document.getElementById("affet");
+
+let boy=16;
+
+
+
+// KAÇAN BUTON
+
+
+hayir.onclick=function(){
+
+
+let alan=butons.getBoundingClientRect();
+
+let x=Math.random()*(alan.width-100);
+
+let y=Math.random()*90;
+
+
+
+hayir.style.left=x+"px";
+hayir.style.top=y+"px";
+hayir.style.transform="none";
+
+
+// hafif dönme efekti
+
+let don=Math.random()*30-15;
+
+hayir.style.rotate=don+"deg";
+
+
+
+// affet büyür
+
+boy+=2;
+
+affet.style.fontSize=boy+"px";
+
+
+affet.style.transform="scale(1.1)";
+
+
+setTimeout(()=>{
+
+affet.style.transform="scale(1)";
+
+},200);
+
+
+}
+
+
+
+
+// AFFETT
+
+affet.onclick=function(){
+
+
+document.querySelector(".mektup").innerHTML=
+
+`
+
+<div class="emoji">
+
+</div>
+
+
+<h1>Teekkür ederim </h1>
+
+
+<p>
+Beni affettiin için çok mutluyum.
+<br><br>
+Seni üzmemek için daha dikkat edeceim hayatimm.
+<br>
+yi ki varsn birtanem 
+</p>
+
+`;
+
+}
+
+
+
+</script>
+
+
+</body>
+</html>
